@@ -188,7 +188,7 @@ function buildBarChart(data, group, yearLowerBound) {
     
     // Setup Y-axis linear scale, the upper limit is rounded up
     const yScale = d3.scaleLinear()
-        .domain([0, roundUp(Math.max(...Object.values(data)))])
+        .domain([0, roundUp(Math.max(...dataArr.map((d) => d.value)))])
         .range([height, 0]);
 
     // Add X-axis and labels
