@@ -162,6 +162,8 @@ function buildBarChart(data, group, yearLowerBound) {
         for (const [key, val] of Object.entries(data)) {
             // Comment out below line to show unknown age
             if (key === "NaN") { continue; }
+            // Comment out below line to show Range-only age
+            if (key === "Range-only") { continue; }
 
             dataArr.push({ key: key, value: val });
         }
