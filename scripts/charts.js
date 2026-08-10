@@ -162,6 +162,8 @@ function buildBarChart(data, group, yearLowerBound) {
         for (const [key, val] of Object.entries(data)) {
             // Comment out below line to show unknown age
             if (key === "NaN") { continue; }
+            // Comment out below line to show Range-only age
+            if (key === "Range-only") { continue; }
 
             dataArr.push({ key: key, value: val });
         }
@@ -186,7 +188,7 @@ function buildBarChart(data, group, yearLowerBound) {
     
     // Setup Y-axis linear scale, the upper limit is rounded up
     const yScale = d3.scaleLinear()
-        .domain([0, roundUp(Math.max(...Object.values(data)))])
+        .domain([0, roundUp(Math.max(...dataArr.map((d) => d.value)))])
         .range([height, 0]);
 
     // Add X-axis and labels
